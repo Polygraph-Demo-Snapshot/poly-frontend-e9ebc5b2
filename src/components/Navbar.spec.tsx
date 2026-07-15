@@ -3,10 +3,20 @@ import { MemoryRouter } from 'react-router-dom';
 import Navbar from './Navbar';
 
 describe('Navbar', () => {
+  it('renders the provided application title', () => {
+    render(
+      <MemoryRouter>
+        <Navbar title="Test Shop" />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('navbar-title').textContent).toBe('Test Shop');
+  });
+
   it('renders the promo banner', () => {
     render(
       <MemoryRouter>
-        <Navbar />
+        <Navbar title="Test Shop" />
       </MemoryRouter>
     );
 
